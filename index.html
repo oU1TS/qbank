@@ -483,6 +483,39 @@
     </div>
   </div>
 
+  <!-- Work in Progress Modal Backdrop -->
+  <div id="wip-modal" class="modal-backdrop" style="z-index: 300;">
+    <div class="modal-content" style="max-width: 500px; text-align: center; padding: 2.5rem 2rem;">
+      <button id="wip-close-btn" class="modal-close" title="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem; animation: pulse 2s infinite;">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+      </div>
+      
+      <h2 style="margin-bottom: 1rem; font-size: 1.6rem; font-weight: 800;">Work in Progress</h2>
+      
+      <p style="color: var(--muted-foreground); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6;">
+        This website is currently a work in progress based on the design of <a href="https://diuqbank.com/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline; font-weight: 600;">diuqbank.com</a>.
+      </p>
+      
+      <div style="background-color: var(--muted); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 2rem; border-left: 4px solid var(--primary); text-align: left;">
+        <span style="font-size: 0.85rem; font-weight: 700; color: var(--foreground); display: block; margin-bottom: 0.25rem;">Looking for the active QBank?</span>
+        <p style="font-size: 0.85rem; color: var(--muted-foreground); margin: 0;">
+          For the current active QBank, visit <a href="https://b1tacad.netlify.app/#Qbank" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline; font-weight: 600;">b1tacad.netlify.app/#Qbank</a>.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 1rem; justify-content: center; width: 100%; flex-wrap: wrap;">
+        <a href="https://b1tacad.netlify.app/#Qbank" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; justify-content: center; flex: 1; min-width: 180px;">
+          <i class="fa-solid fa-square-arrow-up-right"></i> Visit Active QBank
+        </a>
+        <button id="wip-dismiss-btn" class="btn btn-outline" style="padding: 0.75rem 1.5rem; font-weight: 600; flex: 1; min-width: 180px;">
+          Explore the Demo
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Center -->
   <div id="toast-container" class="toast-container"></div>
 

@@ -145,6 +145,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render initial list of questions
   renderQuestions();
+
+  // Show WIP Modal on every visit
+  initWipModal();
 });
 
 // Theme Management
@@ -517,4 +520,37 @@ function showToast(message) {
     toast.classList.remove('show');
     setTimeout(() => toast.remove(), 300);
   }, 3000);
+}
+
+// Work in Progress Modal Initialization
+function initWipModal() {
+  const wipModal = document.getElementById('wip-modal');
+  if (!wipModal) return;
+
+  const showWipModal = () => {
+    wipModal.style.display = 'flex';
+    setTimeout(() => wipModal.classList.add('open'), 10);
+  };
+
+  const closeWipModal = () => {
+    wipModal.classList.remove('open');
+    setTimeout(() => wipModal.style.display = 'none', 300);
+  };
+
+  // Show the modal on load
+  showWipModal();
+
+  // Setup close events
+  const closeBtn = document.getElementById('wip-close-btn');
+  const dismissBtn = document.getElementById('wip-dismiss-btn');
+
+  if (closeBtn) closeBtn.addEventListener('click', closeWipModal);
+  if (dismissBtn) dismissBtn.addEventListener('click', closeWipModal);
+
+  // Close when clicking on backdrop
+  wipModal.addEventListener('click', (e) => {
+    if (e.target === wipModal) {
+      closeWipModal();
+    }
+  });
 }
