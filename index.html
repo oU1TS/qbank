@@ -4,42 +4,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>oU1TS Question Bank - oU1TSQBank</title>
-  <!-- Google Fonts & FontAwesome for icons -->
+  <title>oU1TS Question Bank — UITS Past Exam Papers</title>
+  <meta name="description" content="oU1TS Question Bank: free, ad-free past exam question papers for UITS students across all departments, courses, batches, and semesters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Flex:opsz,wdth,wght@8..144,100..150,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 </head>
 
 <body>
-
-  <!-- Sticky Responsive Header -->
+  <!-- Sticky Responsive Header (OurDIU Pill Design) -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="logo">
-        <div class="logo-icon">
-          <i class="fa-solid fa-book-open"></i>
-        </div>
-        <span>oU1TS QBank</span>
-      </a>
+      <div class="nav-left">
+        <a href="#home" class="logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-file-lines"></i>
+          </div>
+          <span>oU1TS QBank</span>
+        </a>
 
-      <nav class="nav-menu">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#questions" class="nav-link">Questions</a>
-        <a href="#contributors" class="nav-link">Contributors</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+        <nav class="nav-menu" aria-label="Main">
+          <a href="#explorer" class="nav-link">Browse</a>
+          <a href="#questions" class="nav-link">All papers</a>
+          <a href="#my-courses" class="nav-link">My courses</a>
+          <a href="#contributors" class="nav-link">Contributors</a>
+          <a href="#moderate" id="nav-moderate-link" class="nav-link" style="display: none;">
+            <i class="fa-solid fa-shield-halved"></i> Moderate
+          </a>
+        </nav>
+      </div>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="btn btn-ghost btn-icon theme-toggle" title="Toggle theme">
+        <button id="header-search-pill" class="search-pill hidden-tablet" type="button" title="Search courses (/)">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search courses</span>
+          <kbd>/</kbd>
+        </button>
+
+        <button id="theme-toggle" class="btn btn-ghost btn-icon theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
           <i class="fa-solid fa-sun sun-icon"></i>
           <i class="fa-solid fa-moon moon-icon"></i>
         </button>
-        <a href="#login" class="btn btn-ghost hidden-mobile">Login</a>
-        <button id="upload-trigger-btn" class="btn btn-primary btn-sm hidden-mobile">
-          <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload
+
+        <button id="upload-trigger-btn" class="btn btn-primary btn-pill hidden-mobile" type="button">
+          <i class="fa-solid fa-plus"></i> Share a paper
         </button>
-        <button id="mobile-menu-toggle" class="btn btn-ghost btn-icon mobile-menu-toggle" title="Toggle Menu">
+
+        <a href="#login" id="navAuthLink" class="btn btn-outline btn-pill hidden-mobile">
+          Log in
+        </a>
+
+        <button id="mobile-menu-toggle" class="btn btn-ghost btn-icon mobile-menu-toggle" type="button" title="Open menu" aria-label="Open menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -52,125 +70,204 @@
       <div class="mobile-drawer-header">
         <a href="#home" class="logo">
           <div class="logo-icon">
-            <i class="fa-solid fa-book-open"></i>
+            <i class="fa-solid fa-file-lines"></i>
           </div>
           <span>oU1TS QBank</span>
         </a>
-        <button id="mobile-drawer-close" class="btn btn-ghost btn-icon" title="Close Menu">
+        <button id="mobile-drawer-close" class="btn btn-ghost btn-icon" type="button" title="Close menu">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <nav class="mobile-nav-menu">
-        <a href="#home" class="mobile-nav-link active">Home</a>
-        <a href="#questions" class="mobile-nav-link">Questions</a>
-        <a href="#contributors" class="mobile-nav-link">Contributors</a>
-        <a href="#about" class="mobile-nav-link">About</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
-        <a href="#login" class="mobile-nav-link">Login</a>
+        <a href="#home" class="mobile-nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#explorer" class="mobile-nav-link"><i class="fa-solid fa-folder-tree"></i> Browse Explorer</a>
+        <a href="#questions" class="mobile-nav-link"><i class="fa-solid fa-layer-group"></i> All Papers</a>
+        <a href="#my-courses" class="mobile-nav-link"><i class="fa-solid fa-bookmark"></i> My Courses</a>
+        <a href="#contributors" class="mobile-nav-link"><i class="fa-solid fa-users"></i> Contributors</a>
+        <a href="#about" class="mobile-nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+        <a href="#moderate" id="mobile-moderate-link" class="mobile-nav-link" style="display: none;"><i class="fa-solid fa-shield-halved"></i> Moderate</a>
+        <a href="#login" id="mobileAuthLink" class="mobile-nav-link"><i class="fa-solid fa-right-to-bracket"></i> Log in</a>
       </nav>
       <div class="mobile-drawer-footer">
-        <button id="mobile-upload-btn" class="btn btn-primary" style="width: 100%;">
-          <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload Question
+        <button id="mobile-upload-btn" class="btn btn-primary btn-pill" type="button" style="width: 100%;">
+          <i class="fa-solid fa-plus"></i> Share a paper
         </button>
       </div>
     </div>
   </div>
 
-  <main>
-    <!-- 1. Home Section -->
+  <main id="main">
+    <!-- 1. Home Section (OurDIU Reference Layout) -->
     <section id="home" class="page-section active">
-      <div class="hero-section">
-        <div class="hero-tag">
-          <span>📚</span> oU1TS Community
-        </div>
-        <h1 class="hero-title">oU1TS <span>Question Bank</span></h1>
-        <p class="hero-description">
-          Access past exam questions from all departments and courses. Study smarter with our comprehensive collection
-          of previous year questions organized by semester and exam type.
-        </p>
-        <div class="hero-buttons">
-          <a href="#questions" class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-magnifying-glass"></i> Browse Questions
-          </a>
-          <button id="upload-trigger-hero-btn" class="btn btn-outline btn-lg">
-            <i class="fa-solid fa-arrow-up-from-bracket"></i> Contribute Questions
-          </button>
-        </div>
-      </div>
-
-      <!-- Features Grid -->
-      <div class="features-section">
-        <div class="section-header">
-          <h2>Why Use oU1TS Question Bank?</h2>
-          <p>Everything you need to prepare for your exams. Access, contribute, and study with past questions.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-icon icon-blue">
-              <i class="fa-solid fa-file-invoice"></i>
-            </div>
-            <h3 class="card-title">Extensive Collection</h3>
-            <p class="card-desc">Access thousands of past exam questions from all departments, courses, and semesters at
-              oU1TS.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon icon-amber">
-              <i class="fa-solid fa-filter"></i>
-            </div>
-            <h3 class="card-title">Smart Filtering</h3>
-            <p class="card-desc">Filter questions by department, course, semester, and exam type to find exactly what
-              you need.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon icon-green">
-              <i class="fa-solid fa-download"></i>
-            </div>
-            <h3 class="card-title">Easy Downloads</h3>
-            <p class="card-desc">Download question papers in PDF format for offline studying and printing.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon icon-purple">
-              <i class="fa-solid fa-users"></i>
-            </div>
-            <h3 class="card-title">Community Driven</h3>
-            <p class="card-desc">Students can contribute by uploading question papers to help fellow students succeed.
+      <div class="home-stack">
+        <!-- Hero Split Grid -->
+        <div class="hero-grid">
+          <div class="hero-left">
+            <p class="hero-status-pill">
+              <span class="hero-status-check"><i class="fa-solid fa-check"></i></span>
+              <span>The oU1TS Question Bank · free, no ads</span>
             </p>
-          </div>
-          <div class="card">
-            <div class="card-icon icon-cyan">
-              <i class="fa-solid fa-graduation-cap"></i>
+            <div class="hero-copy">
+              <h1 class="font-display-xl hero-display-title">Find your paper.</h1>
+              <p class="hero-subtitle">
+                Past exam papers of UITS across all departments, organized by course, batch, semester, and exam type.
+                Browse folders, download ZIPs, or share a paper right here.
+              </p>
             </div>
-            <h3 class="card-title">All Departments</h3>
-            <p class="card-desc">Questions from CSE, EEE, BBA, English, Law, Pharmacy, and all other departments at
-              oU1TS.</p>
-          </div>
-          <div class="card">
-            <div class="card-icon icon-rose">
-              <i class="fa-solid fa-circle-check"></i>
+
+            <div class="hero-search-pill" id="home-search-trigger" role="button" tabindex="0">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="home-quick-search" placeholder="Search courses, e.g. Discrete Mathematics or CSE 2213" aria-label="Quick search courses">
+              <button type="button" id="home-search-go" class="btn btn-primary btn-pill">Search</button>
             </div>
-            <h3 class="card-title">Verified Content</h3>
-            <p class="card-desc">All submissions are reviewed to ensure quality and accuracy of the question papers.</p>
+
+            <nav aria-label="Departments" id="home-dept-pills" class="dept-pills-row">
+              <!-- Populated dynamically via app.js -->
+            </nav>
+          </div>
+
+          <!-- Floating Geometric Exam-Type Cluster (OurDIU Motif) -->
+          <div class="hero-tiles-cluster" aria-hidden="true">
+            <div class="exam-tile tile-final">
+              <svg viewBox="0 0 100 100" class="tile-shape"><path d="M50 3C60 3 66 11 75 14C84 17 92 22 95 31C98 40 93 49 95 58C97 67 93 77 85 83C77 89 67 90 58 95C49 99 40 95 31 94C22 93 13 87 9 78C5 69 7 59 4 50C1 41 6 31 12 23C18 15 26 11 35 7C41 4 45 3 50 3Z" fill="currentColor"/></svg>
+              <span class="tile-letter">F</span>
+              <span class="tile-caption">Final</span>
+            </div>
+            <div class="exam-tile tile-mid">
+              <svg viewBox="0 0 100 100" class="tile-shape"><path d="M50 2L61 20L82 14L79 35L98 46L82 61L91 80L70 81L60 99L43 85L24 94L22 73L3 65L16 48L5 30L25 25L29 5L47 16Z" fill="currentColor"/></svg>
+              <span class="tile-letter">M</span>
+              <span class="tile-caption">Mid</span>
+            </div>
+            <div class="exam-tile tile-quiz">
+              <svg viewBox="0 0 100 100" class="tile-shape"><circle cx="50" cy="50" r="46" fill="currentColor"/></svg>
+              <span class="tile-letter">Q</span>
+              <span class="tile-caption">Quiz</span>
+            </div>
+            <div class="exam-tile tile-lab">
+              <svg viewBox="0 0 100 100" class="tile-shape"><rect x="6" y="6" width="88" height="88" rx="26" fill="currentColor"/></svg>
+              <span class="tile-letter">L</span>
+              <span class="tile-caption">Lab</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Most Viewed / Featured Courses -->
+        <section class="home-section-block" aria-labelledby="popular-heading">
+          <div class="section-row-header">
+            <h2 id="popular-heading" class="font-expressive">Popular papers</h2>
+            <a href="#explorer" class="section-see-all">Open explorer <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div id="home-popular-grid" class="popular-cards-grid">
+            <!-- Populated dynamically via app.js -->
+          </div>
+        </section>
+
+        <!-- Recently Added -->
+        <section class="home-section-block" aria-labelledby="recent-heading">
+          <div class="section-row-header">
+            <h2 id="recent-heading" class="font-expressive">Recently added</h2>
+            <a href="#questions" class="section-see-all">See all <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div id="home-recent-grid" class="recent-cards-grid">
+            <!-- Populated dynamically via app.js -->
+          </div>
+        </section>
+
+        <!-- Contribute CTA Banner -->
+        <section class="cta-surface-banner">
+          <div class="cta-decor-burst" aria-hidden="true"></div>
+          <div class="cta-decor-dot" aria-hidden="true"></div>
+          <h2 class="font-expressive">Just sat an exam?</h2>
+          <p>Share the question paper in our custom uploader. It auto-organizes by course, batch, and semester to help the next batch.</p>
+          <div class="cta-actions">
+            <button type="button" id="upload-trigger-hero-btn" class="btn btn-primary btn-pill btn-lg">
+              <i class="fa-solid fa-plus"></i> Share a paper
+            </button>
+            <a href="#explorer" class="btn btn-outline btn-pill btn-lg">
+              <i class="fa-solid fa-folder-open"></i> Browse Explorer
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 2. File Explorer Section (UIUQB Functional Reference) -->
+    <section id="explorer" class="page-section">
+      <div class="explorer-layout">
+        <div class="page-title-row">
+          <div>
+            <h1 class="font-display-xl page-heading">Question Explorer</h1>
+            <p class="page-subheading">Navigate departments, courses, and exam types. Download any folder as a ZIP.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" id="explorer-zip-btn" class="btn btn-primary btn-pill">
+              <i class="fa-solid fa-file-zipper"></i> Download Folder ZIP
+            </button>
+            <button type="button" id="open-custom-zip-btn-1" class="btn btn-outline btn-pill">
+              <i class="fa-solid fa-sliders"></i> Custom ZIP Builder
+            </button>
+          </div>
+        </div>
+
+        <!-- Breadcrumb & Controls -->
+        <div class="explorer-toolbar surface-card">
+          <nav id="explorer-breadcrumbs" class="breadcrumbs" aria-label="Explorer breadcrumbs">
+            <!-- Populated dynamically -->
+          </nav>
+          <div class="explorer-toolbar-controls">
+            <div class="search-wrapper compact">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="explorer-search" class="input-control search-input" placeholder="Filter current folder...">
+            </div>
+            <select id="explorer-sort" class="select-control" aria-label="Sort items">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+            <label class="toggle-chip" title="Show unverified submissions separately">
+              <input type="checkbox" id="explorer-show-unverified" checked>
+              <span>Show Unverified</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Verified Explorer Grid -->
+        <div id="explorer-grid" class="explorer-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Separate Grayed-Out Unverified Section -->
+        <div id="explorer-unverified-section" class="unverified-section" style="display: none;">
+          <div class="unverified-header">
+            <span class="unverified-pill"><i class="fa-solid fa-clock"></i> Unverified Submissions</span>
+            <p>Pending moderator review. Details or file quality may not be confirmed yet.</p>
+          </div>
+          <div id="explorer-unverified-grid" class="explorer-grid">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Questions Section -->
+    <!-- 3. All Papers / Search & Filter Catalog -->
     <section id="questions" class="page-section">
       <div class="questions-layout">
-        <div>
-          <h1 class="hero-title" style="text-align: left; font-size: 2.25rem; margin-bottom: 0.5rem;">Question Catalog
-          </h1>
-          <p style="color: var(--muted-foreground); margin-bottom: 1.5rem;">Browse and search past exam questions
-            uploaded by Daffodil International University students.</p>
+        <div class="page-title-row">
+          <div>
+            <h1 class="font-display-xl page-heading">All Papers</h1>
+            <p class="page-subheading">Filter by department, course, semester, batch range, or exam type—or build a custom ZIP.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" id="open-custom-zip-btn-2" class="btn btn-primary btn-pill">
+              <i class="fa-solid fa-file-zipper"></i> Custom Batch/Course ZIP
+            </button>
+          </div>
         </div>
 
-        <!-- Filter bar -->
-        <div class="filter-bar">
+        <div class="filter-bar surface-card">
           <div class="search-wrapper" style="margin-bottom: 1rem;">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="search-input" class="input-control search-input"
-              placeholder="Search by course name, title, department...">
+            <input type="text" id="search-input" class="input-control search-input" placeholder="Search by course code, title, department, section, or notes...">
           </div>
           <div class="filter-grid">
             <div class="form-group">
@@ -192,361 +289,465 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="filter-type">Exam Type</label>
+              <label for="filter-type">Question Type</label>
               <select id="filter-type" class="select-control">
-                <option value="">All Exam Types</option>
+                <option value="">All Types</option>
               </select>
             </div>
+            <div class="form-group">
+              <label for="filter-batch-from">Batch From</label>
+              <input type="number" id="filter-batch-from" class="input-control" placeholder="e.g. 50" min="1">
+            </div>
+            <div class="form-group">
+              <label for="filter-batch-to">Batch To</label>
+              <input type="number" id="filter-batch-to" class="input-control" placeholder="e.g. 60" min="1">
+            </div>
+            <div class="form-group">
+              <label for="filter-status">Verification</label>
+              <select id="filter-status" class="select-control">
+                <option value="all">Verified + Unverified (Separated)</option>
+                <option value="verified">Verified Only</option>
+                <option value="unverified">Unverified Only</option>
+              </select>
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+              <button type="button" id="reset-filters-btn" class="btn btn-outline" style="height: 38px;">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Question Cards Grid -->
-        <div id="questions-list" class="grid-3" style="margin-top: 1rem;">
-          <!-- Dynamically populated via app.js -->
+        <!-- Verified Results -->
+        <div id="questions-list" class="recent-cards-grid"></div>
+
+        <!-- Separated Unverified Results -->
+        <div id="questions-unverified-section" class="unverified-section" style="display: none;">
+          <div class="unverified-header">
+            <span class="unverified-pill"><i class="fa-solid fa-clock"></i> Unverified Submissions</span>
+            <p>These uploads are awaiting moderator approval and are shown in a muted preview state.</p>
+          </div>
+          <div id="questions-unverified-list" class="recent-cards-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Contributors Section -->
+    <!-- 4. My Courses Section (UIUQB Feature) -->
+    <section id="my-courses" class="page-section">
+      <div class="page-title-row">
+        <div>
+          <h1 class="font-display-xl page-heading">My Courses</h1>
+          <p class="page-subheading">Pin your current semester courses for instant access to past papers.</p>
+        </div>
+        <button type="button" id="add-my-course-btn" class="btn btn-primary btn-pill">
+          <i class="fa-solid fa-plus"></i> Add Course
+        </button>
+      </div>
+      <div id="my-courses-grid" class="explorer-grid" style="margin-top: 1.5rem;"></div>
+    </section>
+
+    <!-- 5. In-App Document Reader (UIUQB Feature) -->
+    <section id="reader" class="page-section">
+      <div class="reader-shell surface-card">
+        <div class="reader-tabs-bar">
+          <div id="reader-tabs" class="reader-tabs"></div>
+          <div class="reader-actions">
+            <button type="button" id="reader-download-btn" class="btn btn-primary btn-sm btn-pill">
+              <i class="fa-solid fa-download"></i> Download
+            </button>
+            <a href="#explorer" class="btn btn-outline btn-sm btn-pill">
+              <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+          </div>
+        </div>
+        <div id="reader-viewport" class="reader-viewport">
+          <div class="empty-state">
+            <i class="fa-solid fa-file-pdf"></i>
+            <h3>No document selected</h3>
+            <p>Select any question paper from the Explorer or All Papers view to read it here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Moderator Approval Queue -->
+    <section id="moderate" class="page-section">
+      <div class="page-title-row">
+        <div>
+          <h1 class="font-display-xl page-heading">Approval Queue</h1>
+          <p class="page-subheading">Review unverified student uploads before publishing them to the verified catalog.</p>
+        </div>
+      </div>
+      <div id="moderate-list" class="recent-cards-grid" style="margin-top: 1.5rem;"></div>
+    </section>
+
+    <!-- 7. Contributors Section -->
     <section id="contributors" class="page-section">
       <div class="section-header">
-        <h2>Our Contributors</h2>
-        <p>A student-driven project supported by dedicated members of the Daffodil International University community.
-        </p>
+        <h1 class="font-display-xl page-heading">Contributors</h1>
+        <p class="page-subheading">A student-driven oU1TS initiative supported by UITS students sharing past exam papers.</p>
       </div>
-      <div class="contributors-grid">
-        <div class="card contributor-card">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200"
-            alt="Sarah Connor" class="contributor-avatar">
-          <h3 class="contributor-name">Sarah Connor</h3>
-          <p class="contributor-role">Lead Maintainer</p>
-          <div class="contributor-socials">
-            <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
-            <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
-          </div>
-        </div>
-        <div class="card contributor-card">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
-            alt="Alex Mercer" class="contributor-avatar">
-          <h3 class="contributor-name">Alex Mercer</h3>
-          <p class="contributor-role">Backend Dev</p>
-          <div class="contributor-socials">
-            <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
-            <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
-          </div>
-        </div>
-        <div class="card contributor-card">
-          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200"
-            alt="Jane Doe" class="contributor-avatar">
-          <h3 class="contributor-name">Jane Doe</h3>
-          <p class="contributor-role">UI Designer</p>
-          <div class="contributor-socials">
-            <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
-            <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
-          </div>
-        </div>
-        <div class="card contributor-card">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200"
-            alt="David Miller" class="contributor-avatar">
-          <h3 class="contributor-name">David Miller</h3>
-          <p class="contributor-role">Moderator</p>
-          <div class="contributor-socials">
-            <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
-            <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
-          </div>
-        </div>
+      <div id="contributors-grid" class="contributors-grid">
+        <!-- Populated dynamically + core team -->
       </div>
     </section>
 
-    <!-- 4. About Section -->
+    <!-- 8. About Section -->
     <section id="about" class="page-section">
       <div class="about-header">
-        <div class="logo-icon" style="margin: 0 auto 1.5rem auto; height: 3.5rem; width: 3.5rem; font-size: 1.5rem;">
-          <i class="fa-solid fa-book-open"></i>
+        <div class="logo-icon" style="margin: 0 auto 1.25rem auto; height: 3.5rem; width: 3.5rem; font-size: 1.5rem;">
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
-        <h1>About oU1TS Question Bank</h1>
-        <p class="hero-description">A student-driven initiative to help UITS students prepare better for
-          their exams by providing access to past questions.</p>
+        <h1 class="font-display-xl page-heading">About oU1TS Question Bank</h1>
+        <p class="page-subheading">Built by oU1TS for UITS students — centralized authentication, auto-organized Google Drive archives, and one-click ZIP downloads.</p>
       </div>
-
       <div class="sidebar-layout">
         <div class="sidebar-content">
-          <div class="card" style="margin-bottom: 2rem;">
-            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;"><i class="fa-solid fa-bullseye"
-                style="color: var(--primary); margin-right: 0.5rem;"></i> Our Mission</h2>
-            <p style="color: var(--muted-foreground); line-height: 1.7;">
-              We believe that every student deserves access to quality study materials. oU1TS Question Bank was created
-              to bridge the gap between students and past exam questions, making it easier for everyone to understand
-              exam patterns, practice effectively, and excel in their academics.
-            </p>
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0.75rem;"><i class="fa-solid fa-bullseye" style="color: var(--primary); margin-right: 0.5rem;"></i> Our Mission</h2>
+            <p class="card-desc">Every UITS student deserves free, organized access to previous exam questions across departments, batches, and semesters—without broken Drive links or cluttered folders.</p>
           </div>
-
-          <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h2>
-          <div style="display: flex; flex-direction: column; gap: 1rem;">
-            <div class="card">
-              <h4 style="margin-bottom: 0.5rem;">Is access to oU1TS Question Bank free?</h4>
-              <p class="card-desc">Yes, the platform is 100% free and open to all UITS students.</p>
-            </div>
-            <div class="card">
-              <h4 style="margin-bottom: 0.5rem;">How can I contribute exam papers?</h4>
-              <p class="card-desc">Click on the "Upload" button at the top header, log in, fill in the exam details and
-                upload the PDF file. Submissions are moderated to ensure accuracy.</p>
-            </div>
-            <div class="card">
-              <h4 style="margin-bottom: 0.5rem;">Can I access it offline?</h4>
-              <p class="card-desc">Yes, downloaded PDFs are saved directly to your device and can be viewed anywhere,
-                anytime.</p>
-            </div>
+          <div class="card" style="margin-bottom: 1rem;">
+            <h3 style="margin-bottom: 0.4rem;">How auto-organization works</h3>
+            <p class="card-desc">When you submit a paper through our custom upload form, it is logged via Google Forms &amp; Google Sheets and sorted automatically into Department → Course → Exam Type → Batch/Semester folders.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom: 0.4rem;">What does "Unverified" mean?</h3>
+            <p class="card-desc">New submissions are immediately visible in a grayed-out "Unverified" section so students can still access recent exams while moderators review and verify metadata and file quality.</p>
           </div>
         </div>
-
         <div class="sidebar-nav">
           <div class="card">
-            <h3 style="margin-bottom: 1rem;">Quick Resources</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
-              <li><a href="#questions" class="btn btn-outline" style="width: 100%; justify-content: flex-start;"><i
-                    class="fa-solid fa-graduation-cap"></i> Browse Question Database</a></li>
-              <li><a href="#contact" class="btn btn-outline" style="width: 100%; justify-content: flex-start;"><i
-                    class="fa-solid fa-envelope"></i> Contact Support</a></li>
-            </ul>
+            <h3 style="margin-bottom: 1rem;">Quick Links</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <a href="#explorer" class="btn btn-outline" style="justify-content: flex-start;"><i class="fa-solid fa-folder-tree"></i> Browse Explorer</a>
+              <a href="#questions" class="btn btn-outline" style="justify-content: flex-start;"><i class="fa-solid fa-magnifying-glass"></i> All Papers</a>
+              <a href="#contact" class="btn btn-outline" style="justify-content: flex-start;"><i class="fa-solid fa-envelope"></i> Contact Support</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Contact Section -->
+    <!-- 9. Contact Section -->
     <section id="contact" class="page-section">
       <div class="card form-card">
         <h1 class="form-title">Contact Us</h1>
-        <p class="form-subtitle">Have questions, feedback, or need help? Send us a message.</p>
-
-        <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <p class="form-subtitle">Questions, course requests, or feedback for the oU1TS QBank team?</p>
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.1rem;">
           <div class="form-group">
             <label for="contact-name">Full Name</label>
-            <input type="text" id="contact-name" class="input-control" required placeholder="John Doe">
+            <input type="text" id="contact-name" class="input-control" required placeholder="Your Name">
           </div>
           <div class="form-group">
             <label for="contact-email">Email Address</label>
-            <input type="email" id="contact-email" class="input-control" required placeholder="john@ou1ts.edu.bd">
+            <input type="email" id="contact-email" class="input-control" required placeholder="student@uits.edu.bd">
           </div>
           <div class="form-group">
-            <label for="contact-message">Your Message</label>
-            <textarea id="contact-message" class="input-control" rows="5" required
-              placeholder="Write your feedback or questions here..."
-              style="font-family: var(--font-sans); resize: vertical;"></textarea>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" class="input-control" rows="4" required placeholder="Write your message or missing course request..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-lg" style="margin-top: 0.5rem;">Send Message</button>
+          <button type="submit" class="btn btn-primary btn-pill btn-lg">Send Message</button>
         </form>
       </div>
     </section>
 
-    <!-- 6. Login/Register Section -->
+    <!-- 10. Central Login / Profile Section (ou1ts.github.io Central Supabase Auth) -->
     <section id="login" class="page-section">
-      <div class="card form-card">
-        <h1 id="auth-title" class="form-title">Welcome Back</h1>
-        <p id="auth-subtitle" class="form-subtitle">Sign in to contribute your question papers</p>
+      <div id="auth-card" class="card form-card">
+        <div class="auth-brand-banner">
+          <span class="badge-pill">One account for all of oU1TS</span>
+          <p>Uses the central oU1TS Supabase database across all initiatives.</p>
+        </div>
 
-        <form id="auth-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
-          <div class="form-group" id="auth-name-group" style="display: none;">
-            <label for="auth-name">Full Name</label>
-            <input type="text" id="auth-name" class="input-control" placeholder="John Doe">
+        <h1 id="auth-title" class="form-title">Welcome Back</h1>
+        <p id="auth-subtitle" class="form-subtitle">Sign in to contribute papers and sync your courses</p>
+
+        <button type="button" id="google-oauth-btn" class="btn btn-outline btn-pill" style="width: 100%; margin-bottom: 1rem;">
+          <i class="fa-brands fa-google"></i> Continue with Google
+        </button>
+
+        <div class="auth-divider"><span>or with email</span></div>
+
+        <form id="auth-form" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div id="auth-register-fields" style="display: none; flex-direction: column; gap: 1rem;">
+            <div class="form-group">
+              <label for="auth-name">Full Name</label>
+              <input type="text" id="auth-name" class="input-control" placeholder="Full Name">
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="auth-student-id">Student ID (digits)</label>
+                <input type="text" id="auth-student-id" class="input-control" placeholder="04324100051">
+              </div>
+              <div class="form-group">
+                <label for="auth-dept">Department</label>
+                <select id="auth-dept" class="select-control">
+                  <option value="CSE">CSE</option>
+                  <option value="EEE">EEE</option>
+                  <option value="BBA">BBA</option>
+                  <option value="CE">CE</option>
+                  <option value="Law">Law</option>
+                  <option value="English">English</option>
+                  <option value="Pharmacy">Pharmacy</option>
+                </select>
+              </div>
+            </div>
           </div>
+
           <div class="form-group">
             <label for="auth-email">Email Address</label>
-            <input type="email" id="auth-email" class="input-control" required placeholder="john@ou1ts.edu.bd">
+            <input type="email" id="auth-email" class="input-control" required placeholder="you@example.com">
           </div>
           <div class="form-group">
             <label for="auth-password">Password</label>
             <input type="password" id="auth-password" class="input-control" required placeholder="••••••••">
           </div>
-          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-lg" style="margin-top: 0.5rem;">Sign
-            In</button>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-pill btn-lg">Sign In</button>
         </form>
 
         <p class="auth-switch" id="auth-toggle-link">Don't have an account? <span>Register</span></p>
       </div>
-    </section>
 
-    <!-- 7. Privacy Policy Section -->
-    <section id="privacy" class="page-section">
-      <div class="sidebar-layout">
-        <div class="sidebar-content">
-          <div class="card legal-card">
-            <h1>Privacy Policy</h1>
-            <p>Last updated: June 30, 2026</p>
-
-            <h2>1. Information We Collect</h2>
-            <p>We collect information you provide directly to us, such as when you create an account, upload files, or
-              fill out our contact form. This may include your name, email, and academic details.</p>
-
-            <h2>2. How We Use Information</h2>
-            <p>We use the collected information to maintain our platform, process uploaded papers, send notifications
-              about submissions, and reply to support messages.</p>
-
-            <h2>3. File Submissions</h2>
-            <p>Any PDF exam papers uploaded by registered users will be made publicly available to other visitors of the
-              platform. Please verify that uploads do not contain sensitive personal information before submitting.</p>
+      <!-- Signed-in Profile View -->
+      <div id="profile-card" class="card form-card" style="display: none;">
+        <div class="profile-header">
+          <div class="profile-avatar-circle"><i class="fa-solid fa-user-graduate"></i></div>
+          <div>
+            <h2 id="profile-name">Student</h2>
+            <p id="profile-email" class="card-desc"></p>
           </div>
         </div>
-        <div class="sidebar-nav">
-          <div class="card">
-            <h3 style="margin-bottom: 1rem;">Legal Pages</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
-              <li><a href="#privacy" class="nav-link active">Privacy Policy</a></li>
-              <li><a href="#terms" class="nav-link">Terms of Service</a></li>
-            </ul>
-          </div>
+        <div class="profile-meta-grid">
+          <div><span>Student ID</span><strong id="profile-student-id">—</strong></div>
+          <div><span>Department</span><strong id="profile-dept">—</strong></div>
+          <div><span>Batch</span><strong id="profile-batch">—</strong></div>
+          <div><span>Role</span><strong id="profile-role">Contributor</strong></div>
+        </div>
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+          <button type="button" id="profile-upload-btn" class="btn btn-primary btn-pill" style="flex: 1;">
+            <i class="fa-solid fa-plus"></i> Share a paper
+          </button>
+          <button type="button" id="sign-out-btn" class="btn btn-outline btn-pill">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 8. Terms of Service Section -->
+    <!-- 11. Privacy & Terms -->
+    <section id="privacy" class="page-section">
+      <div class="card legal-card">
+        <h1>Privacy Policy</h1>
+        <p>oU1TS Question Bank uses the central oU1TS Supabase authentication service to identify contributors and prevent spam. Uploaded academic question papers are stored in the project's Google Drive archive and indexed in Google Sheets.</p>
+      </div>
+    </section>
     <section id="terms" class="page-section">
-      <div class="sidebar-layout">
-        <div class="sidebar-content">
-          <div class="card legal-card">
-            <h1>Terms of Service</h1>
-            <p>Last updated: June 30, 2026</p>
-
-            <h2>1. Acceptance of Terms</h2>
-            <p>By accessing or using oU1TS Question Bank, you agree to comply with and be bound by these Terms of
-              Service.</p>
-
-            <h2>2. User Content & Contributions</h2>
-            <p>Users who upload question papers warrant that they have the right to share the file, that it contains
-              public academic materials, and that the upload does not infringe on any intellectual property rights.</p>
-
-            <h2>3. Prohibited Conduct</h2>
-            <p>You agree not to upload any malicious code, spam, advertisements, or exam papers that are explicitly
-              prohibited from public sharing by university policies.</p>
-          </div>
-        </div>
-        <div class="sidebar-nav">
-          <div class="card">
-            <h3 style="margin-bottom: 1rem;">Legal Pages</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
-              <li><a href="#privacy" class="nav-link">Privacy Policy</a></li>
-              <li><a href="#terms" class="nav-link active">Terms of Service</a></li>
-            </ul>
-          </div>
-        </div>
+      <div class="card legal-card">
+        <h1>Terms of Service</h1>
+        <p>Only share legitimate academic past exam papers and study materials. Uploads are initially marked Unverified and reviewed by moderators before full verification.</p>
       </div>
     </section>
   </main>
 
-  <!-- Upload Modal Backdrop -->
+  <!-- Custom Upload Modal (Replaces Default Google Form Link) -->
   <div id="upload-modal" class="modal-backdrop">
-    <div class="modal-content">
-      <button id="modal-close-btn" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
-      <h2 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-arrow-up-from-bracket"
-          style="color: var(--primary); margin-right: 0.5rem;"></i> Upload Question Paper</h2>
-      <p style="color: var(--muted-foreground); margin-bottom: 1.5rem; font-size: 0.9rem;">Submit past exam papers to
-        the database and support the student community.</p>
+    <div class="modal-content modal-lg">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-block">
+        <span class="hero-status-pill" style="margin-bottom: 0.75rem;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Auto-Sorted Submission
+        </span>
+        <h2>Share a Question Paper</h2>
+        <p class="card-desc">Submissions are auto-sorted into Google Drive, logged via Google Forms &amp; Sheets, and appear as Unverified until approved.</p>
+      </div>
 
-      <form id="upload-form" style="display: flex; flex-direction: column; gap: 1rem;">
+      <form id="upload-form" class="upload-form-grid">
         <div class="form-group">
-          <label for="up-title">Course Title</label>
-          <input type="text" id="up-title" class="input-control" required placeholder="e.g. Computer Networks">
+          <label for="up-type">Question Type *</label>
+          <select id="up-type" class="select-control" required>
+            <option value="">Select Question Type</option>
+            <option value="Mid">Mid</option>
+            <option value="Final">Final</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Lab">Lab</option>
+            <option value="Presentation">Presentation</option>
+            <option value="Other">Other</option>
+          </select>
         </div>
+
         <div class="form-group">
-          <label for="up-dept">Department</label>
+          <label for="up-dept">Department *</label>
           <select id="up-dept" class="select-control" required>
             <option value="">Select Department</option>
             <option value="CSE">CSE</option>
             <option value="EEE">EEE</option>
             <option value="BBA">BBA</option>
+            <option value="CE">CE</option>
             <option value="Pharmacy">Pharmacy</option>
             <option value="Law">Law</option>
             <option value="English">English</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label for="up-semester">Semester</label>
-          <input type="text" id="up-semester" class="input-control" required placeholder="e.g. Summer 26">
+          <label for="up-semester">Semester *</label>
+          <input type="text" id="up-semester" class="input-control" required placeholder="e.g. Spring 26">
         </div>
+
         <div class="form-group">
-          <label for="up-type">Exam Type</label>
-          <select id="up-type" class="select-control" required>
-            <option value="">Select Exam Type</option>
-            <option value="Quiz">Quiz</option>
-            <option value="Mid">Mid</option>
-            <option value="Final">Final</option>
+          <label for="up-batch">Batch *</label>
+          <input type="text" id="up-batch" class="input-control" required placeholder="e.g. 55">
+        </div>
+
+        <div class="form-group span-2">
+          <label for="up-course-select">Course *</label>
+          <select id="up-course-select" class="select-control" required>
+            <option value="">Select Course</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="up-file">Select PDF File</label>
-          <input type="file" id="up-file" class="input-control" accept=".pdf" required style="padding: 0.4rem;">
+
+        <div id="up-custom-course-group" class="form-grid-2 span-2" style="display: none;">
+          <div class="form-group">
+            <label for="up-course-code">Course Code *</label>
+            <input type="text" id="up-course-code" class="input-control" placeholder="e.g. CSE 2213">
+          </div>
+          <div class="form-group">
+            <label for="up-course-title">Course Title *</label>
+            <input type="text" id="up-course-title" class="input-control" placeholder="e.g. Discrete Mathematics">
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.75rem;">Submit
-          Paper</button>
+
+        <!-- Conditional Section Field (Only for types other than Mid and Final) -->
+        <div id="up-section-group" class="form-group span-2" style="display: none;">
+          <label for="up-section">Section * <span style="font-weight: 400; text-transform: none;">(Required for Quiz / Lab / Assignment / Other)</span></label>
+          <input type="text" id="up-section" class="input-control" placeholder="e.g. Section A, 1A, Evening-B">
+        </div>
+
+        <div class="form-group span-2">
+          <label for="up-details">Additional Details / Custom Requests</label>
+          <textarea id="up-details" class="input-control" rows="2" placeholder="Optional: faculty initials, quiz number, or note for moderators..."></textarea>
+        </div>
+
+        <div class="form-group span-2">
+          <label for="up-file">Question File (PDF or Image) *</label>
+          <input type="file" id="up-file" class="input-control" accept=".pdf,image/*" required>
+        </div>
+
+        <div class="span-2" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+          <button type="button" id="upload-cancel-btn" class="btn btn-outline btn-pill">Cancel</button>
+          <button type="submit" id="upload-submit-btn" class="btn btn-primary btn-pill btn-lg">
+            <i class="fa-solid fa-paper-plane"></i> Submit Paper
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- Work in Progress Modal Backdrop -->
-  <div id="wip-modal" class="modal-backdrop" style="z-index: 300;">
-    <div class="modal-content" style="max-width: 500px; text-align: center; padding: 2.5rem 2rem;">
-      <button id="wip-close-btn" class="modal-close" title="Dismiss"><i class="fa-solid fa-xmark"></i></button>
-      
-      <div style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem; animation: pulse 2s infinite;">
-        <i class="fa-solid fa-screwdriver-wrench"></i>
-      </div>
-      
-      <h2 style="margin-bottom: 1rem; font-size: 1.6rem; font-weight: 800;">Work in Progress</h2>
-      
-      <p style="color: var(--muted-foreground); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6;">
-        This website is currently a work in progress based on the design of <a href="https://diuqbank.com/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline; font-weight: 600;">diuqbank.com</a>.
-      </p>
-      
-      <div style="background-color: var(--muted); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 2rem; border-left: 4px solid var(--primary); text-align: left;">
-        <span style="font-size: 0.85rem; font-weight: 700; color: var(--foreground); display: block; margin-bottom: 0.25rem;">Looking for the active QBank?</span>
-        <p style="font-size: 0.85rem; color: var(--muted-foreground); margin: 0;">
-          For the current active QBank, visit <a href="https://b1tacad.netlify.app/#Qbank" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline; font-weight: 600;">b1tacad.netlify.app/#Qbank</a>.
-        </p>
+  <!-- Custom Multi-Course & Batch-Range ZIP Builder Modal -->
+  <div id="custom-zip-modal" class="modal-backdrop">
+    <div class="modal-content modal-lg">
+      <button id="custom-zip-close" class="modal-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="margin-bottom: 0.35rem;"><i class="fa-solid fa-file-zipper" style="color: var(--primary); margin-right: 0.5rem;"></i> Custom ZIP Question Set</h2>
+      <p class="card-desc" style="margin-bottom: 1.25rem;">Pick specific courses, batch range, and exam types to bundle into a single organized `.zip`.</p>
+
+      <div class="upload-form-grid">
+        <div class="form-group">
+          <label for="zip-batch-from">Batch From</label>
+          <input type="number" id="zip-batch-from" class="input-control" placeholder="e.g. 50">
+        </div>
+        <div class="form-group">
+          <label for="zip-batch-to">Batch To</label>
+          <input type="number" id="zip-batch-to" class="input-control" placeholder="e.g. 60">
+        </div>
+        <div class="form-group span-2">
+          <label>Question Types</label>
+          <div id="zip-types-row" class="checkbox-pills-row">
+            <label class="toggle-chip"><input type="checkbox" value="Mid" checked> Mid</label>
+            <label class="toggle-chip"><input type="checkbox" value="Final" checked> Final</label>
+            <label class="toggle-chip"><input type="checkbox" value="Quiz" checked> Quiz</label>
+            <label class="toggle-chip"><input type="checkbox" value="Lab" checked> Lab</label>
+            <label class="toggle-chip"><input type="checkbox" value="Assignment" checked> Assignment</label>
+            <label class="toggle-chip"><input type="checkbox" value="Other" checked> Other</label>
+          </div>
+        </div>
+        <div class="form-group span-2">
+          <label>Select Courses</label>
+          <div id="zip-courses-checklist" class="courses-checklist"></div>
+        </div>
+        <div class="form-group span-2">
+          <label class="toggle-chip" style="width: fit-content;">
+            <input type="checkbox" id="zip-include-unverified">
+            <span>Include Unverified submissions</span>
+          </label>
+        </div>
       </div>
 
-      <div style="display: flex; gap: 1rem; justify-content: center; width: 100%; flex-wrap: wrap;">
-        <a href="https://b1tacad.netlify.app/#Qbank" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; justify-content: center; flex: 1; min-width: 180px;">
-          <i class="fa-solid fa-square-arrow-up-right"></i> Visit Active QBank
-        </a>
-        <button id="wip-dismiss-btn" class="btn btn-outline" style="padding: 0.75rem 1.5rem; font-weight: 600; flex: 1; min-width: 180px;">
-          Explore the Demo
+      <div class="zip-builder-footer">
+        <span id="zip-match-summary" class="card-desc">0 papers matched</span>
+        <button type="button" id="zip-build-download-btn" class="btn btn-primary btn-pill btn-lg">
+          <i class="fa-solid fa-download"></i> Download Custom ZIP
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Add My Course Modal -->
+  <div id="my-course-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <button id="my-course-close" class="modal-close" type="button"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="margin-bottom: 1rem;">Add to My Courses</h2>
+      <div class="search-wrapper" style="margin-bottom: 1rem;">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="my-course-search" class="input-control search-input" placeholder="Search courses...">
+      </div>
+      <div id="my-course-picker-list" class="courses-checklist"></div>
+    </div>
+  </div>
+
+  <!-- ZIP Progress Modal (UIUQB Pattern) -->
+  <div id="zip-progress-modal" class="modal-backdrop" style="z-index: 250;">
+    <div class="modal-content" style="max-width: 420px; text-align: center;">
+      <h3 style="margin-bottom: 0.5rem;">Preparing ZIP File</h3>
+      <p id="zip-progress-text" class="card-desc" style="margin-bottom: 1.25rem;">Collecting question papers...</p>
+      <div class="progress-track">
+        <div id="zip-progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <p id="zip-progress-pct" style="margin-top: 0.75rem; font-weight: 700;">0%</p>
     </div>
   </div>
 
   <!-- Toast Notification Center -->
   <div id="toast-container" class="toast-container"></div>
 
-  <!-- Footer -->
+  <!-- Footer (OurDIU Grounded Surface + Explicit Reference Credits at Very Bottom) -->
   <footer>
     <div class="footer-container">
       <div class="footer-grid">
-        <div class="footer-col" style="grid-column: span 1;">
-          <a href="#home" class="logo" style="margin-bottom: 1rem;">
-            <div class="logo-icon">
-              <i class="fa-solid fa-book-open"></i>
-            </div>
+        <div class="footer-col">
+          <a href="#home" class="logo" style="margin-bottom: 0.75rem;">
+            <div class="logo-icon"><i class="fa-solid fa-file-lines"></i></div>
             <span>oU1TS QBank</span>
           </a>
-          <p style="color: var(--muted-foreground); font-size: 0.85rem; line-height: 1.6;">
-            Access past exam questions from UITS. Study smarter with our comprehensive question bank.
-          </p>
+          <p class="card-desc">Free forever, no ads. Built by oU1TS for UITS students, powered by community contributions.</p>
         </div>
         <div class="footer-col">
-          <h4>Resources</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="#home">Home</a></li>
-            <li><a href="#questions">Browse Questions</a></li>
-            <li><a href="#contributors">Contributors</a></li>
+            <li><a href="#explorer">Folder Explorer</a></li>
+            <li><a href="#questions">All Papers</a></li>
+            <li><a href="#my-courses">My Courses</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Account</h4>
+          <h4>Community</h4>
           <ul>
-            <li><a href="#login">Login</a></li>
-            <li><a href="#login">Register</a></li>
+            <li><a href="#contributors">Contributors</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#login">oU1TS Account</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -557,8 +758,14 @@
           </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <p>&copy; 2026 oU1TS Question Bank. All rights reserved.</p>
+        <p>&copy; 2026 oU1TS Question Bank (UITS). All rights reserved.</p>
+        <p class="footer-credits">
+          Functional reference: <a href="https://uiuqb.vercel.app/" target="_blank" rel="noopener noreferrer">UIU Question Bank</a>
+          &middot;
+          Design reference: <a href="https://ourdiu.com/questions" target="_blank" rel="noopener noreferrer">OurDIU / DIU QBank</a>
+        </p>
       </div>
     </div>
   </footer>

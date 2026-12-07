@@ -1,25 +1,27 @@
-# oU1TS QBank - Single Page Application (SPA)
+# oU1TS Question Bank (`oU1TS QBank`)
 
-A modern, highly responsive Single Page Application (SPA) for the Daffodil International University past exam question bank catalog. This application is a refined, premium recreation of the original service.
+A free, ad-free Single Page Application (SPA) for UITS past exam question papers, built by **oU1TS**.
 
-Reference website: [DIUQBank](https://diuqbank.com/)
+- **Functional Reference:** [UIU Question Bank](https://uiuqb.vercel.app/)
+- **Design Reference:** [OurDIU / DIU QBank](https://ourdiu.com/questions)
+- **Backend & API Setup Guide:** [`doc/backend_setup_guide.md`](doc/backend_setup_guide.md)
 
 ## Features
 
-- **Consolidated SPA Navigation**: Instantly switch between Home, Questions catalog, Contributors, About, and Contact sections without reloading the page.
-- **Smart Catalog Filtering & Search**: Search past papers by course name or filter results dynamically by Department, Course, Semester, and Exam Type.
-- **Fully Responsive Navigation**: Slide-out hamburger navigation menu drawer for all mobile screens.
-- **Vibrant Dual-Theme Interface**: Seamless Light and Dark mode toggle preserving user settings in local storage.
-- **Submissions & Modal Forms**: Upload new past exam papers via interactive validation modal windows and send messages using clean contact sheets with instant toast messages.
-
-## Technology Stack
-
-- **Structure**: Semantic HTML5 markup
-- **Styling**: Modern, custom CSS (packaged in `style.css`) with theme tokens, custom animations, transitions, and flexible grids
-- **Behavior**: Vanilla JavaScript (packaged in `app.js`) handling hash routing, mock databases, filter algorithms, and event triggers
+- **OurDIU-Inspired Material 3 UI:** Expressive `Roboto Flex` display headings, tonal surface layers (`--surface-low`, `--surface`, `--surface-high`), geometric exam-type badges (`Final`, `Mid`, `Quiz`, `Lab`), and light/dark theme toggle.
+- **UIUQB-Inspired Hierarchical Explorer:** Browse `Department → Course → Question Type → Papers`, pin `"My Courses"`, read papers in the in-app multi-tab Reader, and download any current folder as a `.zip` via `JSZip`.
+- **Search, Batch-Range Filters & Custom ZIP Builder:** Filter by department, course, semester, question type, batch range, or verification status—and bundle custom multi-course + batch-range `.zip` archives.
+- **Central oU1TS Supabase Auth:** Shares the centralized `public.profiles` database and OAuth/email login flow from `ou1ts.github.io`.
+- **Custom Upload Interface + Google Forms / Sheets / Drive Auto-Sorting:** Students submit papers with Question Type, Department, Semester, Batch, Course, conditional Section (for non-Mid/Final types), and custom notes. Files auto-sort into Google Drive and log into Google Sheets via [`scripts/apps-script-bridge.gs`](scripts/apps-script-bridge.gs).
+- **Approval Layer:** Newly uploaded papers appear separately in a grayed-out **Unverified** section until reviewed and approved by moderators.
+- **Legacy Drive Migration:** Includes [`scripts/legacy-drive-scanner.gs`](scripts/legacy-drive-scanner.gs) to index an older manually-sorted Google Drive archive into the master sheet.
 
 ## Project Structure
 
-- `index.html` - Unified SPA structure and navigation anchors.
-- `style.css` - Custom styling declarations, animations, variables, layout parameters, and media query breakpoints.
-- `app.js` - Mock database array, search input listeners, dropdown generators, theme toggler, modal controllers, and toast managers.
+- `index.html` — SPA layout, explorer, reader, custom upload & ZIP builder modals, and footer credits
+- `style.css` — Material 3 tonal tokens, exam-type colors, unverified grayed-out styles, and responsive layout
+- `app.js` — Supabase auth sync, Google Sheets catalog loader (with local demo fallback), explorer, JSZip bundler, and moderator queue
+- `scripts/build-env.js` — CI/CD generator for `env-config.js`
+- `scripts/apps-script-bridge.gs` — Dedicated-Gmail Google Apps Script Web App bridge
+- `scripts/legacy-drive-scanner.gs` — One-time legacy Drive folder indexer
+- `doc/backend_setup_guide.md` — Step-by-step guide for Gmail, Form, Sheet, GCC, Apps Script, and Supabase
