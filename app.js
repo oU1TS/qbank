@@ -148,6 +148,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   handleRouting();
   renderAllViews();
+  initWipModal();
 });
 
 function loadEnvConfig() {
@@ -1446,4 +1447,28 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+// Work in Progress Modal Initialization (shown on every visit)
+function initWipModal() {
+  const wipModal = document.getElementById('wip-modal');
+  if (!wipModal) return;
+
+  const showWipModal = () => {
+    wipModal.style.display = 'flex';
+    setTimeout(() => wipModal.classList.add('open'), 10);
+  };
+
+  const closeWipModal = () => {
+    wipModal.classList.remove('open');
+    setTimeout(() => (wipModal.style.display = 'none'), 200);
+  };
+
+  showWipModal();
+
+  document.getElementById('wip-close-btn')?.addEventListener('click', closeWipModal);
+  document.getElementById('wip-dismiss-btn')?.addEventListener('click', closeWipModal);
+  wipModal.addEventListener('click', (e) => {
+    if (e.target === wipModal) closeWipModal();
+  });
 }

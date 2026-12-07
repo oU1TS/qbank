@@ -718,6 +718,42 @@
     </div>
   </div>
 
+  <!-- Work in Progress Modal Backdrop -->
+  <div id="wip-modal" class="modal-backdrop" style="z-index: 300;">
+    <div class="modal-content wip-modal-card">
+      <button id="wip-close-btn" class="modal-close" type="button" title="Dismiss" aria-label="Dismiss">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="wip-icon">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+      </div>
+
+      <h2 class="wip-title">Work in Progress</h2>
+
+      <p class="wip-desc">
+        This website is currently a work in progress. Some backend integrations may still be running in demo mode while setup is finalized.
+      </p>
+
+      <div class="wip-callout">
+        <span class="wip-callout-title">Looking for the active QBank?</span>
+        <p class="wip-callout-text">
+          For the current active QBank, visit
+          <a href="https://b1tacad.netlify.app/#Qbank" target="_blank" rel="noopener noreferrer">b1tacad.netlify.app/#Qbank</a>.
+        </p>
+      </div>
+
+      <div class="wip-actions">
+        <a href="https://b1tacad.netlify.app/#Qbank" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-pill btn-lg" style="flex: 1; min-width: 180px;">
+          <i class="fa-solid fa-square-arrow-up-right"></i> Visit Active QBank
+        </a>
+        <button id="wip-dismiss-btn" class="btn btn-outline btn-pill btn-lg" type="button" style="flex: 1; min-width: 180px;">
+          Explore the Demo
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Center -->
   <div id="toast-container" class="toast-container"></div>
 

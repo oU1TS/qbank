@@ -1566,3 +1566,78 @@ footer {
 @media (min-width: 768px) {
   .mobile-menu-toggle { display: none; }
 }
+
+/* Work in Progress Modal */
+.wip-modal-card {
+  max-width: 500px;
+  text-align: center;
+  padding: 2.25rem 2rem;
+}
+
+.wip-icon {
+  font-size: 3.25rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  animation: pulse 2s infinite;
+}
+
+.wip-title {
+  margin-bottom: 0.85rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.wip-desc {
+  color: var(--muted-foreground);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.wip-callout {
+  background-color: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1.75rem;
+  border-left: 4px solid var(--primary);
+  text-align: left;
+}
+
+.wip-callout-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--foreground);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.wip-callout-text {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.wip-callout-text a {
+  color: var(--primary);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.wip-actions {
+  display: flex;
+  gap: 0.85rem;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
